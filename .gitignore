@@ -1,0 +1,32 @@
+# Bí mật / truy cập server — KHÔNG BAO GIỜ commit
+hosting-access-hiep/
+.env
+*.env
+!.env.example
+*.pem
+*.key
+sudo_password*
+
+# Dữ liệu
+*.db
+*.db-journal
+*.sqlite3
+server/backups/
+server/downloads/
+
+# Python / build
+__pycache__/
+*.pyc
+.venv/
+.venv-build/
+client/build/
+client/dist/
+*.spec
+*.zip
+
+# Hệ thống / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

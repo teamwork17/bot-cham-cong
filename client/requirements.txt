@@ -1,0 +1,1 @@
+# App chỉ dùng thư viện chuẩn của Python (tkinter, urllib) - không cần cài thêm gì.

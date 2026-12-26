@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: worksession
+      POSTGRES_USER: worksession
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  server:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://worksession:${POSTGRES_PASSWORD:-change_me}@db:5432/worksession
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./downloads:/app/downloads
+    depends_on:
+      - db
+
+volumes:
+  pgdata:
